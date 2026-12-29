@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="별일 없는 날도 사진 한 장, 글 한 줄로 나눠요. 서로 칭찬 도장을 찍고 다정한 말을 건네요.">
+  <meta name="description" content="별것 아닌 이야기를 꺼내면 누군가 기꺼이 어울려주는 SNS. 사진 한 장, 메모 한 줄에 칭찬 도장을 찍고 다정한 말을 건네요.">
   <meta name="theme-color" content="#fffcf6">
   <meta property="og:site_name" content="참 잘했어요">
   <meta property="og:type" content="website">
   <meta property="og:title" content="참 잘했어요 · 소소한 일상을 서로 응원해요">
-  <meta property="og:description" content="별일 없는 날도 사진 한 장, 글 한 줄로 나눠요. 서로 칭찬 도장을 찍고 다정한 말을 건네요.">
+  <meta property="og:description" content="별것 아닌 이야기를 꺼내면 누군가 기꺼이 어울려주는 SNS. 사진 한 장, 메모 한 줄에 칭찬 도장을 찍고 다정한 말을 건네요.">
   <meta property="og:image" content="https://cheerup.walnutworks.app/site/share-v1.jpg">
   <title>참 잘했어요 · 소개</title>
   <link rel="icon" type="image/svg+xml" href="../site/app-star.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../site/app-star.touch.png">
   <link rel="stylesheet" href="../site/style.css">
+  <script src="../site/about.js" defer></script>
 </head>
 <body>
   <div class="page">
@@ -30,37 +31,139 @@
     </header>
 
     <main>
-      <section aria-labelledby="hero-title">
-        <span class="eyebrow">소소한 일상 SNS</span>
-        <h1 id="hero-title">소소한 일상을<br><span class="marker">서로 응원해요</span></h1>
-        <p class="lead">남한테 말하긴 작고 그냥 넘기긴 아까운 일을 올려요. 사진 한 장이나 짧은 메모에 칭찬 도장을 찍고 다정한 말을 건네요.</p>
-        <div class="hero-actions">
-          <a class="cta" href="https://cheerup.walnutworks.app/">웹에서 바로 열기</a>
-          <span class="availability">웹 · iOS · Android</span>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="origin-logo" role="img" aria-label="참 잘했어요"></span>
+          <h1 id="hero-title">별것 아닌 하루를 꺼내면,<br>누군가 기꺼이 <span class="marker">어울려줘요</span></h1>
+          <p class="lead">누구에게 따로 말하긴 작고 그냥 넘기긴 아까운 이야기. 사진 한 장이나 짧은 메모에 칭찬 도장을 찍고 다정한 한마디를 건네요.</p>
+          <div class="hero-actions">
+            <a class="cta" href="https://cheerup.walnutworks.app/">웹에서 바로 열기</a>
+            <span class="availability">웹 · iOS · Android</span>
+          </div>
+        </div>
+
+        <div class="hero-playground" aria-label="도장 찍기 체험">
+          <div class="polaroid-wrap">
+            <div class="polaroid-back" aria-hidden="true"></div>
+            <div class="polaroid">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <button type="button" id="photo-stage" class="photo-stage" aria-label="운동화 사진을 눌러 도장 위치 옮기기">
+                <span id="live-stamp" class="live-stamp gx-3 gy-1" aria-hidden="true">
+                  <span class="seal-sprite"></span>
+                </span>
+              </button>
+              <p class="polaroid-caption">뛰려고 나갔다가 걸어왔음.<br>아무튼 나감.</p>
+            </div>
+          </div>
+          <p id="stamp-reaction" class="stamp-reaction" role="status" aria-live="polite">걸어온 것도 참 잘했어요!</p>
+          <div class="stamp-palette" role="group" aria-label="체험 도장 고르기">
+            <button type="button" class="palette-btn" data-stamp="0" aria-pressed="true" aria-label="참 잘했어요 도장">
+              <span class="seal-sprite" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="palette-btn" data-stamp="1" aria-pressed="false" aria-label="별 도장">
+              <img src="../site/stamp1.svg" width="34" height="34" alt="">
+            </button>
+            <button type="button" class="palette-btn" data-stamp="2" aria-pressed="false" aria-label="하트 도장">
+              <img src="../site/stamp2.svg" width="34" height="34" alt="">
+            </button>
+            <button type="button" class="palette-btn" data-stamp="3" aria-pressed="false" aria-label="네잎클로버 도장">
+              <img src="../site/stamp3.svg" width="34" height="34" alt="">
+            </button>
+            <button type="button" class="palette-btn" data-stamp="4" aria-pressed="false" aria-label="꽃 도장">
+              <img src="../site/stamp4.svg" width="34" height="34" alt="">
+            </button>
+          </div>
+          <p class="playground-hint">도장을 고르고 사진 위 원하는 곳을 눌러 보세요.</p>
         </div>
       </section>
 
-      <section class="preview" aria-label="앱 화면 미리보기">
-        <img class="card-image" src="../site/share-v1.jpg" width="1200" height="630" alt="현관의 운동화 사진 위에 참 잘했어요 도장이 찍힌 공유 카드">
-        <div class="phone-pair">
-          <img src="../site/live-390-hint.png" width="390" height="844" alt="첫 화면에서 도장 찍는 방법을 안내하는 모습">
-          <img src="../site/live-390-tapped.png" width="390" height="844" alt="사진에 참 잘했어요 도장을 찍은 모습">
+      <section class="story-band" aria-labelledby="moments-title">
+        <div class="story-copy">
+          <h2 id="moments-title">이런 사소한 얘기도<br>다 반겨줘요</h2>
+          <p>대단한 성취가 없어도 괜찮아요. 내일 먹을 메뉴, 사소한 실수, 칭찬받고 싶은 마음까지 편하게 올리면 누군가 작은 부분을 알아보고 웃거나 거들어줘요.</p>
+        </div>
+
+        <div class="moment-stack" aria-label="일상 이야기 예시">
+          <article class="moment-card lemon">
+            <div class="moment-post">
+              <div class="moment-author">
+                <span class="otter-avatar tone-a" aria-hidden="true"><span class="otter-face"></span></span>
+                <span>아침의 느긋한 수달</span>
+              </div>
+              <img class="moment-stamp" src="../site/stamp1.svg" width="44" height="44" alt="별 도장">
+            </div>
+            <p class="moment-body">내일 점심에 김밥 싸 가려고 단무지 사 둠.</p>
+            <div class="moment-replies">
+              <div class="moment-reply"><b>명랑한 고래</b><span>참치도 넣으실 건가요? 저도 내일 김밥 먹고 싶네요.</span></div>
+              <div class="moment-reply nested"><b>아침의 느긋한 수달</b><span>오 참치 사 올걸, 내일은 햄이랑 계란으로 가요!</span></div>
+            </div>
+          </article>
+
+          <article class="moment-card mint">
+            <div class="moment-post">
+              <div class="moment-author">
+                <span class="otter-avatar tone-b" aria-hidden="true"><span class="otter-face"></span></span>
+                <span>조용한 펭귄</span>
+              </div>
+              <img class="moment-stamp" src="../site/stamp2.svg" width="44" height="44" alt="하트 도장">
+            </div>
+            <p class="moment-body">물 마셔야지 생각만 세 시간째 했음.</p>
+            <div class="moment-replies">
+              <div class="moment-reply"><b>다정한 참새</b><span>지금 한 모금만 같이 마셔요. 저도 컵 들었어요.</span></div>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="features" aria-label="주요 특징">
-        <div class="feature">
-          <h2>사진 한 장, 또는 짧은 메모</h2>
-          <p>오늘 있었던 사소한 일이나 자랑하고 싶은 순간을 60자 안팎으로 가볍게 남겨요.</p>
+      <section class="stamp-showcase" aria-labelledby="stamps-title">
+        <h2 id="stamps-title">말이 안 떠올라도 도장 하나로</h2>
+        <p class="section-lead">긴 댓글을 고민하지 않아도 돼요. 마음이 가는 곳에 도장 하나를 꾹 누르면 그걸로 충분히 응원이에요.</p>
+        <ul class="stamp-row">
+          <li class="stamp-item">
+            <div class="stamp-figure"><span class="seal-sprite" aria-hidden="true"></span></div>
+            <span>참 잘했어요</span>
+          </li>
+          <li class="stamp-item">
+            <div class="stamp-figure"><img src="../site/stamp1.svg" width="76" height="76" alt="별 도장"></div>
+            <span>별</span>
+          </li>
+          <li class="stamp-item">
+            <div class="stamp-figure"><img src="../site/stamp2.svg" width="76" height="76" alt="하트 도장"></div>
+            <span>하트</span>
+          </li>
+          <li class="stamp-item">
+            <div class="stamp-figure"><img src="../site/stamp3.svg" width="76" height="76" alt="네잎클로버 도장"></div>
+            <span>네잎클로버</span>
+          </li>
+          <li class="stamp-item">
+            <div class="stamp-figure"><img src="../site/stamp4.svg" width="76" height="76" alt="꽃 도장"></div>
+            <span>꽃</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="promises-band" aria-labelledby="promises-title">
+        <h2 id="promises-title">부담 없이 오래 머무는 약속</h2>
+        <div class="promises-grid">
+          <div class="promise-item">
+            <h3>팔로워·인기 순위 없음</h3>
+            <p>숫자로 경쟁하지 않아요. 오늘 올라온 평범한 이야기를 한 장씩 찬찬히 읽고 마음을 남겨요.</p>
+          </div>
+          <div class="promise-item">
+            <h3>원문 없는 조용한 요약 알림</h3>
+            <p>도장이나 답글이 모이면 글 내용이나 보낸 사람 대신 짧은 요약으로, 방해금지 시간을 지켜 알려드려요.</p>
+          </div>
+          <div class="promise-item">
+            <h3>소셜 로그인만으로 간편하게</h3>
+            <p>카카오·Apple·Google로 바로 시작해요. 이메일과 실명은 따로 저장하지 않고 별명만 써요.</p>
+          </div>
         </div>
-        <div class="feature">
-          <h2>마음 가는 곳에 도장 꾹</h2>
-          <p>말이 안 떠올라도 괜찮아요. 참 잘했어요·별·하트·클로버·꽃 도장 하나로 마음을 전해요.</p>
-        </div>
-        <div class="feature">
-          <h2>다정한 댓글과 조용한 알림</h2>
-          <p>공개 댓글과 답글로 이야기를 이어가고, 도장이나 답글이 모이면 조용한 요약 알림으로 알려드려요.</p>
-        </div>
+      </section>
+
+      <section class="closing-band" aria-labelledby="closing-title">
+        <img src="../site/stamp1.svg" width="64" height="64" alt="">
+        <h2 id="closing-title">오늘 있었던 별것 아닌 일,<br>하나만 올려볼까요?</h2>
+        <a class="cta" href="https://cheerup.walnutworks.app/">참 잘했어요 열기</a>
       </section>
     </main>
 
@@ -69,7 +172,7 @@
       <nav aria-label="하단 링크">
         <a href="../terms/">이용약관</a>
         <a href="../privacy/">개인정보 처리방침</a>
-        <a href="mailto:cs@walnutworks.app">문의 cs@walnutworks.app</a>
+        <a href="mailto:cheerup@walnutworks.app">문의 cheerup@walnutworks.app</a>
       </nav>
     </footer>
   </div>
