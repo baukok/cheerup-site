@@ -131,6 +131,26 @@ img {
   background: var(--butter);
 }
 
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.header-cta:hover {
+  background: var(--yellow-hover);
+}
+
 main {
   padding-block: 44px 16px;
 }
