@@ -101,56 +101,6 @@ img {
   height: 30px;
 }
 
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-}
-
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--mute);
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.site-nav a:hover {
-  color: var(--ink);
-  background: var(--tint);
-}
-
-.site-nav a[aria-current="page"] {
-  color: var(--ink);
-  background: var(--butter);
-}
-
-.header-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: var(--yellow);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: background-color 150ms ease;
-}
-
-.header-cta:hover {
-  background: var(--yellow-hover);
-}
-
 main {
   padding-block: 44px 16px;
 }
@@ -162,18 +112,6 @@ main {
 }
 
 /* ==================== Brand Sprites ==================== */
-.origin-logo {
-  display: block;
-  width: 158px;
-  aspect-ratio: 276 / 96;
-  background-image: url("./ui.webp");
-  background-repeat: no-repeat;
-  background-size: 454.35% auto;
-  background-position: 4.9% 5.44%;
-  filter: brightness(1.06) contrast(1.1);
-  mix-blend-mode: multiply;
-}
-
 .seal-sprite {
   display: block;
   width: 100%;
@@ -275,8 +213,8 @@ h2 {
   padding-block: 16px 52px;
 }
 
-.hero-copy .origin-logo {
-  margin-bottom: 18px;
+.hero-copy h1 {
+  margin: 0;
 }
 
 .lead {
@@ -840,11 +778,6 @@ h2 {
     padding-block: 16px;
   }
 
-  .site-nav a {
-    padding: 6px 10px;
-    font-size: 13.5px;
-  }
-
   main {
     padding-top: 28px;
   }
@@ -869,7 +802,6 @@ h2 {
 }
 
 @media print {
-  .site-nav,
   .hero-actions,
   .stamp-palette,
   .playground-hint {
